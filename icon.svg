@@ -1,1 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#0f5c63"/><path d="M62 25a28 28 0 1 0 0 50 22 22 0 1 1 0-50z" fill="#e0b04d"/></svg>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     width="512"
+     height="512">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08785a"/>
+      <stop offset="100%" stop-color="#032d24"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0b0"/>
+      <stop offset="50%" stop-color="#e8bd62"/>
+      <stop offset="100%" stop-color="#b98232"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Decorative border -->
+  <rect x="22" y="22" width="468" height="468"
+        rx="96" fill="none"
+        stroke="#d9b45e" stroke-opacity=".35" stroke-width="3"/>
+
+  <!-- Soft glow -->
+  <circle cx="256" cy="218" r="105"
+          fill="#e8bd62" opacity=".12" filter="url(#shadow)"/>
+
+  <!-- Crescent -->
+  <path d="M306 105
+           A125 125 0 1 0 408 301
+           A105 105 0 0 1 306 105Z"
+        fill="url(#gold)"/>
+
+  <!-- Star -->
+  <path d="M385 112
+           L396 140
+           L425 143
+           L403 162
+           L409 191
+           L385 176
+           L361 191
+           L367 162
+           L345 143
+           L374 140Z"
+        fill="#fff0b0"/>
+
+  <!-- Islamic arch -->
+  <path d="M145 385
+           V272
+           C145 207 190 170 256 170
+           C322 170 367 207 367 272
+           V385"
+        fill="none"
+        stroke="url(#gold)"
+        stroke-width="13"
+        stroke-linecap="round"/>
+
+  <!-- Quran / light symbol -->
+  <path d="M185 300
+           Q220 283 256 307
+           Q292 283 327 300
+           V365
+           Q292 348 256 372
+           Q220 348 185 365Z"
+        fill="none"
+        stroke="#fff0b0"
+        stroke-width="9"
+        stroke-linejoin="round"/>
+
+  <path d="M256 307 V370"
+        stroke="#fff0b0"
+        stroke-width="7"
+        stroke-linecap="round"/>
+
+  <!-- Bottom light -->
+  <circle cx="256" cy="414" r="5" fill="#e8bd62"/>
+</svg>
