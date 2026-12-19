@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const NAMES = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 const METHOD = 2; // calculation method: 1 Karachi, 2 ISNA, 3 MWL, 4 Umm Al-Qura, 5 Egypt
+const TOTAL = 604; // pages in the Madinah Mushaf
 const store = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
@@ -35,9 +36,10 @@ navigator.geolocation.getCurrentPosition(
   () => { if (!pos) $("place").textContent = "Allow location access to see prayer times."; }
 );
 
-// ---------- reminders ----------
+// ---------- sound ----------
 function beep() {
-  if (!ctx) return;
+  ctx ||= new AudioContext();
+  ctx.resume();
   [660, 880].forEach((f, i) => {
     const t = ctx.currentTime + i * 0.4, o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
@@ -46,24 +48,32 @@ function beep() {
   });
 }
 
+// Upload your own adhan recording to the repository and name it adhan.mp3
+const adhan = new Audio("adhan.mp3");
+adhan.preload = "none";
+adhan.onplay = () => ($("stop").hidden = false);
+adhan.onpause = adhan.onended = () => ($("stop").hidden = true);
+function playAdhan() { adhan.currentTime = 0; adhan.play().catch(beep); } // no file or blocked: short beep instead
+$("test").onclick = playAdhan;
+$("stop").onclick = () => adhan.pause();
+
+// ---------- reminders ----------
 function remind(key, body) {
   const id = today() + key;
   if (fired[id]) return;
   fired = Object.fromEntries(Object.entries(fired).filter(([k]) => k.startsWith(today())));
   fired[id] = 1;
   store.set("fired", fired);
-  beep();
+  key === "quran" ? beep() : playAdhan();
   if ("Notification" in window && Notification.permission === "granted")
     navigator.serviceWorker.ready.then(r =>
       r.showNotification("Salah and Quran", { body, vibrate: [200, 100, 200], tag: id }));
 }
 
 $("enable").onclick = async () => {
-  ctx ||= new AudioContext();
   const p = await Notification.requestPermission();
   $("enable").textContent = p === "granted" ? "Reminders on ✓" : "Reminders blocked in browser settings";
 };
-document.addEventListener("click", () => (ctx ||= new AudioContext()), { once: true });
 if ("Notification" in window && Notification.permission === "granted") $("enable").textContent = "Reminders on ✓";
 
 // ---------- countdown loop ----------
@@ -87,11 +97,27 @@ function tick() {
     remind("quran", `Time to read ${$("goal").value} page(s) of the Quran`);
 }
 
-// ---------- Quran reading ----------
+// ---------- Quran reading progress (pages of the Madinah Mushaf) ----------
 $("quranTime").value = store.get("qTime", "21:00");
 $("goal").value = store.get("goal", 2);
 $("quranTime").onchange = e => store.set("qTime", e.target.value);
-$("goal").onchange = e => store.set("goal", e.target.value);
+
+const getPage = () => store.get("progress", { page: 0 }).page;
+const setPage = p => store.set("progress", { page: Math.min(TOTAL, Math.max(0, Math.floor(p) || 0)) });
+
+function showProgress() {
+  const page = getPage(), goal = Math.max(1, +$("goal").value || 1), left = TOTAL - page;
+  const next = Math.min(page + 1, TOTAL);
+  $("bar").value = page;
+  $("page").value = page;
+  $("progressText").textContent = left
+    ? `Page ${page} of ${TOTAL} (${((page / TOTAL) * 100).toFixed(1)}%). About ${Math.ceil(left / goal)} days left at ${goal} page(s) a day.`
+    : "Khatma complete. Set the last page to 0 to start again.";
+  $("openPage").href = `https://quran.com/page/${next}`;
+  $("openPage").textContent = `Read page ${next} on Quran.com`;
+}
+$("page").onchange = e => { setPage(+e.target.value); showProgress(); };
+$("goal").onchange = e => { store.set("goal", e.target.value); showProgress(); };
 
 const getStreak = () => {
   const s = store.get("streak", { last: "", count: 0 });
@@ -103,17 +129,25 @@ function showStreak() {
   $("streak").textContent = s.last === today() ? `Read today ✓ Streak: ${s.count} day(s)` : `Streak: ${s.count} day(s)`;
 }
 $("doneBtn").onclick = () => {
+  setPage(getPage() + (+$("goal").value || 1));
   const s = getStreak();
   if (s.last !== today()) store.set("streak", { last: today(), count: s.count + 1 });
-  showStreak();
+  showProgress(); showStreak();
 };
 
+// ---------- ayah (text is never edited, only displayed as received) ----------
 async function newAyah() {
   const n = Math.ceil(Math.random() * 6236);
   try {
     const r = await fetch(`https://api.alquran.cloud/v1/ayah/${n}/editions/quran-uthmani,en.sahih`);
     const [ar, en] = (await r.json()).data;
-    $("ayah").innerHTML = `<p lang="ar" dir="rtl">${ar.text}</p><p>${en.text}</p><cite>${ar.surah.englishName} ${ar.numberInSurah}</cite>`;
+    // The source may attach the Basmala to the first ayah of a surah, so pick another one.
+    if (ar.numberInSurah === 1 && ar.surah.number !== 1) return newAyah();
+    const s = ar.surah.number, a = ar.numberInSurah;
+    $("ayah").innerHTML =
+      `<p lang="ar" dir="rtl">${ar.text}</p>` +
+      `<p><small>Translation of the meaning:</small><br>${en.text}</p>` +
+      `<cite>${ar.surah.englishName} ${s}:${a}. <a href="https://quran.com/${s}/${a}" target="_blank" rel="noopener">Check on Quran.com</a></cite>`;
   } catch {
     $("ayah").textContent = "Connect to the internet to load an ayah.";
   }
@@ -122,4 +156,4 @@ $("newAyah").onclick = newAyah;
 
 // ---------- start ----------
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-showStreak(); newAyah(); setInterval(tick, 1000); tick();
+showProgress(); showStreak(); newAyah(); setInterval(tick, 1000); tick();
