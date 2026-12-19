@@ -1,85 +1,56 @@
-
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 512 512"
-     width="512"
-     height="512">
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#08785a"/>
-      <stop offset="100%" stop-color="#032d24"/>
+      <stop offset="0" stop-color="#08785a"/>
+      <stop offset="1" stop-color="#03251e"/>
     </linearGradient>
-
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff0b0"/>
-      <stop offset="50%" stop-color="#e8bd62"/>
-      <stop offset="100%" stop-color="#b98232"/>
+      <stop offset="0" stop-color="#fff0b0"/>
+      <stop offset="1" stop-color="#c18b36"/>
     </linearGradient>
-
-    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="9"/>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="12"/>
     </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="96"
+        fill="none" stroke="#d9b45e" stroke-width="3" opacity=".4"/>
 
-  <!-- Decorative border -->
-  <rect x="22" y="22" width="468" height="468"
-        rx="96" fill="none"
-        stroke="#d9b45e" stroke-opacity=".35" stroke-width="3"/>
-
-  <!-- Soft glow -->
-  <circle cx="256" cy="218" r="105"
-          fill="#e8bd62" opacity=".12" filter="url(#shadow)"/>
+  <circle cx="256" cy="245" r="150" fill="#e8bd62" opacity=".12" filter="url(#glow)"/>
 
   <!-- Crescent -->
-  <path d="M306 105
-           A125 125 0 1 0 408 301
-           A105 105 0 0 1 306 105Z"
+  <path d="M325 75
+           A155 155 0 1 0 438 320
+           A132 132 0 0 1 325 75Z"
         fill="url(#gold)"/>
 
   <!-- Star -->
-  <path d="M385 112
-           L396 140
-           L425 143
-           L403 162
-           L409 191
-           L385 176
-           L361 191
-           L367 162
-           L345 143
-           L374 140Z"
+  <path d="M410 95 L423 128 L458 131 L431 154 L439 189
+           L410 170 L381 189 L389 154 L362 131 L397 128Z"
         fill="#fff0b0"/>
 
-  <!-- Islamic arch -->
-  <path d="M145 385
-           V272
-           C145 207 190 170 256 170
-           C322 170 367 207 367 272
-           V385"
-        fill="none"
-        stroke="url(#gold)"
-        stroke-width="13"
+  <!-- Mosque dome -->
+  <path d="M256 175
+           C205 175 165 215 165 267
+           V375 H347 V267
+           C347 215 307 175 256 175Z"
+        fill="none" stroke="url(#gold)" stroke-width="12"/>
+
+  <!-- Minaret details -->
+  <path d="M165 270 V215 H145 V375
+           M347 270 V215 H367 V375"
+        fill="none" stroke="#e8bd62" stroke-width="9"
         stroke-linecap="round"/>
 
-  <!-- Quran / light symbol -->
-  <path d="M185 300
-           Q220 283 256 307
-           Q292 283 327 300
-           V365
-           Q292 348 256 372
-           Q220 348 185 365Z"
-        fill="none"
-        stroke="#fff0b0"
-        stroke-width="9"
+  <!-- Quran book -->
+  <path d="M190 290 Q225 273 256 297 Q287 273 322 290
+           V356 Q287 340 256 364 Q225 340 190 356Z"
+        fill="none" stroke="#fff0b0" stroke-width="9"
         stroke-linejoin="round"/>
+  <path d="M256 297 V363" stroke="#fff0b0" stroke-width="7"/>
 
-  <path d="M256 307 V370"
-        stroke="#fff0b0"
-        stroke-width="7"
-        stroke-linecap="round"/>
-
-  <!-- Bottom light -->
-  <circle cx="256" cy="414" r="5" fill="#e8bd62"/>
+  <!-- Base -->
+  <path d="M135 390 H377" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="256" cy="420" r="7" fill="#fff0b0"/>
 </svg>
