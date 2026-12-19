@@ -24,15 +24,27 @@
 
     <section class="quran">
       <h3>Quran reading</h3>
-      <label>Remind me at <input type="time" id="quranTime"></label>
+      <div>
+        <progress id="bar" max="604" value="0"></progress>
+        <p id="progressText"></p>
+      </div>
+      <label>Last page I read <input type="number" id="page" min="0" max="604"></label>
       <label>Pages per day <input type="number" id="goal" min="1" max="60"></label>
-      <button id="doneBtn">Mark today as read</button>
+      <label>Remind me at <input type="time" id="quranTime"></label>
+      <button id="doneBtn">I read my daily pages</button>
+      <a id="openPage" class="btn ghost" target="_blank" rel="noopener" href="https://quran.com/page/1">Read on Quran.com</a>
       <p id="streak"></p>
+
       <blockquote id="ayah">Loading an ayah…</blockquote>
+      <p class="note">Arabic text: Uthmani script from Tanzil, shown exactly as received from AlQuran Cloud. English: Sahih International, a translation of the meaning only.</p>
       <button id="newAyah" class="ghost">Show another ayah</button>
     </section>
 
     <button id="enable">Turn on reminders</button>
+    <div class="row">
+      <button id="test" class="ghost">Test adhan</button>
+      <button id="stop" class="ghost" hidden>Stop adhan</button>
+    </div>
   </main>
   <script src="app.js"></script>
 </body>
