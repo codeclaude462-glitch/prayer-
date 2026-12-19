@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -644,4 +643,97 @@
           <div class="setting-item">
             <div>
               <strong>الوضع الليلي</strong>
-              <small>تغيير مظهر التطبيق</small
+              <small>تغيير مظهر التطبيق</small>
+              </div>
+            <input type="checkbox" id="settings-dark-mode">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <strong>اللغة</strong>
+              <small>اختر لغة الواجهة</small>
+            </div>
+            <select id="language-select" aria-label="اختيار اللغة">
+              <option value="ar">العربية</option>
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="settings-group">
+
+          <h3>الصلاة والإشعارات</h3>
+
+          <div class="setting-item">
+            <div>
+              <strong>تنبيهات الصلاة</strong>
+              <small>إشعار عند دخول وقت الصلاة</small>
+            </div>
+            <input type="checkbox" id="prayer-notifications">
+          </div>
+
+          <div class="setting-item">
+            <div>
+              <strong>تذكير الأذكار</strong>
+              <small>تنبيه لأذكار الصباح والمساء</small>
+            </div>
+            <input type="checkbox" id="adhkar-notifications">
+          </div>
+
+        </div>
+
+        <div class="settings-group">
+
+          <h3>البيانات</h3>
+
+          <div class="setting-item">
+            <div>
+              <strong>إعادة ضبط البيانات</strong>
+              <small>حذف سجل الصلاة والتسبيح والمحفوظات</small>
+            </div>
+            <button id="reset-data-btn" class="danger-btn">إعادة ضبط</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+
+      <button class="nav-item active" data-page="home-page">
+        <span>🏠</span>
+        <small>الرئيسية</small>
+      </button>
+
+      <button class="nav-item" data-page="prayer-page">
+        <span>🕌</span>
+        <small>الصلاة</small>
+      </button>
+
+      <button class="nav-item" data-page="quran-page">
+        <span>📖</span>
+        <small>القرآن</small>
+      </button>
+
+      <button class="nav-item" data-page="adhkar-page">
+        <span>🤲</span>
+        <small>الأذكار</small>
+      </button>
+
+      <button class="nav-item" data-page="settings-page">
+        <span>⚙️</span>
+        <small>الإعدادات</small>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
