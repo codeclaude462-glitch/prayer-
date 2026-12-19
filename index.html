@@ -1,51 +1,647 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f5c63">
-  <title>Salah and Quran</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#075b43">
+  <meta name="description" content="رفيقك الإسلامي اليومي للقرآن الكريم والصلاة والأذكار والقبلة.">
+  <title>نور | رفيقك الإسلامي</title>
+
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
+
 <body>
-  <main>
-    <h1>Salah and Quran</h1>
-    <p id="place">Finding your location…</p>
 
-    <section class="next">
-      <small>Next prayer</small>
-      <h2 id="nextName">--</h2>
-      <div id="countdown">--:--:--</div>
-    </section>
+  <div id="app">
 
-    <ul id="times"></ul>
-
-    <section class="quran">
-      <h3>Quran reading</h3>
-      <div>
-        <progress id="bar" max="604" value="0"></progress>
-        <p id="progressText"></p>
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">☪</div>
+        <div>
+          <h1 data-i18n="appName">نور</h1>
+          <span data-i18n="appSubtitle">رفيقك الإسلامي اليومي</span>
+        </div>
       </div>
-      <label>Last page I read <input type="number" id="page" min="0" max="604"></label>
-      <label>Pages per day <input type="number" id="goal" min="1" max="60"></label>
-      <label>Remind me at <input type="time" id="quranTime"></label>
-      <button id="doneBtn">I read my daily pages</button>
-      <a id="openPage" class="btn ghost" target="_blank" rel="noopener" href="https://quran.com/page/1">Read on Quran.com</a>
-      <p id="streak"></p>
 
-      <blockquote id="ayah">Loading an ayah…</blockquote>
-      <p class="note">Arabic text: Uthmani script from Tanzil, shown exactly as received from AlQuran Cloud. English: Sahih International, a translation of the meaning only.</p>
-      <button id="newAyah" class="ghost">Show another ayah</button>
-    </section>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="تغيير المظهر">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button class="icon-btn" id="notification-toggle" aria-label="الإشعارات">
+          ♧
+        </button>
+      </div>
+    </header>
 
-    <button id="enable">Turn on reminders</button>
-    <div class="row">
-      <button id="test" class="ghost">Test adhan</button>
-      <button id="stop" class="ghost" hidden>Stop adhan</button>
-    </div>
-  </main>
-  <script src="app.js"></script>
-</body>
-</html>
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <!-- HOME -->
+      <section id="home-page" class="page active">
+
+        <div class="greeting-section">
+          <div>
+            <p id="greeting-text">السلام عليكم ورحمة الله</p>
+            <h2 id="user-greeting">أهلاً بك في نور</h2>
+            <p id="current-date">جاري تحميل التاريخ...</p>
+          </div>
+          <div class="greeting-decoration">☪</div>
+        </div>
+
+        <!-- HIJRI DATE -->
+        <div class="date-card">
+          <div>
+            <span data-i18n="hijriDate">التاريخ الهجري</span>
+            <h3 id="hijri-date">--</h3>
+          </div>
+          <div class="date-icon">🌙</div>
+        </div>
+
+        <!-- NEXT PRAYER -->
+        <div class="next-prayer-card">
+          <div class="next-prayer-header">
+            <span data-i18n="nextPrayer">الصلاة القادمة</span>
+            <span id="prayer-location">📍 الجزائر</span>
+          </div>
+
+          <h2 id="next-prayer-name">جاري الحساب...</h2>
+          <div class="prayer-countdown" id="next-prayer-countdown">
+            --:--:--
+          </div>
+
+          <p data-i18n="remainingTime">الوقت المتبقي للصلاة</p>
+
+          <div class="prayer-progress">
+            <div id="prayer-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- DAILY PRAYER TIMES -->
+        <div class="section-heading">
+          <h2 data-i18n="todayPrayers">صلوات اليوم</h2>
+          <button class="text-btn" data-page="prayer-page">عرض الكل</button>
+        </div>
+
+        <div class="prayer-grid">
+
+          <article class="prayer-card" data-prayer="Fajr">
+            <span class="prayer-icon">🌅</span>
+            <h3>الفجر</h3>
+            <strong id="fajr-time">--:--</strong>
+            <small id="fajr-status">الفجر</small>
+          </article>
+
+          <article class="prayer-card" data-prayer="Dhuhr">
+            <span class="prayer-icon">☀️</span>
+            <h3>الظهر</h3>
+            <strong id="dhuhr-time">--:--</strong>
+            <small id="dhuhr-status">الظهر</small>
+          </article>
+
+          <article class="prayer-card" data-prayer="Asr">
+            <span class="prayer-icon">🌤️</span>
+            <h3>العصر</h3>
+            <strong id="asr-time">--:--</strong>
+            <small id="asr-status">العصر</small>
+          </article>
+
+          <article class="prayer-card" data-prayer="Maghrib">
+            <span class="prayer-icon">🌇</span>
+            <h3>المغرب</h3>
+            <strong id="maghrib-time">--:--</strong>
+            <small id="maghrib-status">المغرب</small>
+          </article>
+
+          <article class="prayer-card" data-prayer="Isha">
+            <span class="prayer-icon">🌙</span>
+            <h3>العشاء</h3>
+            <strong id="isha-time">--:--</strong>
+            <small id="isha-status">العشاء</small>
+          </article>
+
+        </div>
+
+        <!-- DAILY VERSE -->
+        <div class="section-heading">
+          <h2 data-i18n="dailyVerse">آية اليوم</h2>
+        </div>
+
+        <article class="verse-card">
+          <div class="verse-decoration">۞</div>
+          <span class="card-label">القرآن الكريم</span>
+          <p class="verse-arabic" id="daily-verse">
+            جاري تحميل الآية...
+          </p>
+          <p class="verse-translation" id="daily-verse-translation"></p>
+          <span class="verse-reference" id="daily-verse-reference"></span>
+        </article>
+
+        <!-- QUICK ACCESS -->
+        <div class="section-heading">
+          <h2 data-i18n="quickAccess">الوصول السريع</h2>
+        </div>
+
+        <div class="quick-grid">
+
+          <button class="quick-card" data-page="quran-page">
+            <span>📖</span>
+            <strong>القرآن الكريم</strong>
+          </button>
+
+          <button class="quick-card" data-page="qibla-page">
+            <span>🧭</span>
+            <strong>اتجاه القبلة</strong>
+          </button>
+
+          <button class="quick-card" data-page="adhkar-page">
+            <span>🤲</span>
+            <strong>الأذكار</strong>
+          </button>
+
+          <button class="quick-card" data-page="tasbih-page">
+            <span>📿</span>
+            <strong>المسبحة</strong>
+          </button>
+
+          <button class="quick-card" data-page="tracker-page">
+            <span>✅</span>
+            <strong>متابعة الصلاة</strong>
+          </button>
+
+          <button class="quick-card" data-page="calendar-page">
+            <span>📅</span>
+            <strong>التقويم الهجري</strong>
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- PRAYER PAGE -->
+      <section id="prayer-page" class="page">
+
+        <div class="page-heading">
+          <span>🕌</span>
+          <h2>مواقيت الصلاة</h2>
+          <p>حافظ على صلاتك في وقتها</p>
+        </div>
+
+        <div class="location-card">
+          <span>📍</span>
+          <div>
+            <small>موقعك الحالي</small>
+            <strong id="prayer-city">الجزائر</strong>
+          </div>
+          <button id="detect-location" class="secondary-btn">
+            تحديد الموقع
+          </button>
+        </div>
+
+        <div class="calculation-settings">
+          <label for="calculation-method">طريقة حساب الصلاة</label>
+          <select id="calculation-method">
+            <option value="3">رابطة العالم الإسلامي</option>
+            <option value="2">الجمعية الإسلامية لأمريكا الشمالية</option>
+            <option value="4">أم القرى</option>
+            <option value="5">الهيئة المصرية العامة للمساحة</option>
+            <option value="12">اتحاد المنظمات الإسلامية في فرنسا</option>
+            <option value="13">ديانت تركيا</option>
+          </select>
+        </div>
+
+        <div class="prayer-list">
+
+          <div class="prayer-list-item" data-prayer="Fajr">
+            <span class="list-prayer-icon">🌅</span>
+            <div>
+              <h3>الفجر</h3>
+              <small>صلاة الفجر</small>
+            </div>
+            <strong id="prayer-fajr">--:--</strong>
+          </div>
+
+          <div class="prayer-list-item" data-prayer="Sunrise">
+            <span class="list-prayer-icon">🌄</span>
+            <div>
+              <h3>الشروق</h3>
+              <small>وقت شروق الشمس</small>
+            </div>
+            <strong id="prayer-sunrise">--:--</strong>
+          </div>
+
+          <div class="prayer-list-item" data-prayer="Dhuhr">
+            <span class="list-prayer-icon">☀️</span>
+            <div>
+              <h3>الظهر</h3>
+              <small>صلاة الظهر</small>
+            </div>
+            <strong id="prayer-dhuhr">--:--</strong>
+          </div>
+
+          <div class="prayer-list-item" data-prayer="Asr">
+            <span class="list-prayer-icon">🌤️</span>
+            <div>
+              <h3>العصر</h3>
+              <small>صلاة العصر</small>
+            </div>
+            <strong id="prayer-asr">--:--</strong>
+          </div>
+
+          <div class="prayer-list-item" data-prayer="Maghrib">
+            <span class="list-prayer-icon">🌇</span>
+            <div>
+              <h3>المغرب</h3>
+              <small>صلاة المغرب</small>
+            </div>
+            <strong id="prayer-maghrib">--:--</strong>
+          </div>
+
+          <div class="prayer-list-item" data-prayer="Isha">
+            <span class="list-prayer-icon">🌙</span>
+            <div>
+              <h3>العشاء</h3>
+              <small>صلاة العشاء</small>
+            </div>
+            <strong id="prayer-isha">--:--</strong>
+          </div>
+
+        </div>
+
+        <p class="api-status" id="prayer-api-status" role="status"></p>
+
+      </section>
+
+      <!-- QURAN PAGE -->
+      <section id="quran-page" class="page">
+
+        <div class="page-heading">
+          <span>📖</span>
+          <h2>القرآن الكريم</h2>
+          <p>اقرأ وتدبر آيات الله</p>
+        </div>
+
+        <div class="quran-progress-card">
+          <div>
+            <span>آخر قراءة</span>
+            <h3 id="last-read-surah">لم تبدأ القراءة بعد</h3>
+            <small id="last-read-ayah">ابدأ رحلتك مع القرآن</small>
+          </div>
+          <button id="continue-reading" class="primary-btn">
+            متابعة القراءة
+          </button>
+        </div>
+
+        <div class="quran-search">
+          <input
+            type="search"
+            id="surah-search"
+            placeholder="ابحث عن سورة..."
+            aria-label="البحث عن سورة"
+          >
+          <span>⌕</span>
+        </div>
+
+        <div class="quran-tabs">
+          <button class="quran-tab active" data-quran-tab="surahs">
+            السور
+          </button>
+          <button class="quran-tab" data-quran-tab="juz">
+            الأجزاء
+          </button>
+          <button class="quran-tab" data-quran-tab="bookmarks">
+            المحفوظات
+          </button>
+        </div>
+
+        <div id="surah-list" class="surah-list">
+          <div class="loading-state">جاري تحميل سور القرآن الكريم...</div>
+        </div>
+
+        <div id="juz-list" class="surah-list hidden"></div>
+
+        <div id="bookmark-list" class="surah-list hidden"></div>
+
+        <!-- QURAN READER -->
+        <div id="quran-reader" class="quran-reader hidden">
+
+          <div class="reader-header">
+            <button id="close-quran-reader" class="icon-btn">←</button>
+            <h3 id="reader-surah-name">اسم السورة</h3>
+            <button id="reader-bookmark" class="icon-btn" aria-label="حفظ">☆</button>
+          </div>
+
+          <div class="reader-controls">
+            <button id="font-decrease" aria-label="تصغير الخط">A-</button>
+            <span id="font-size-label">حجم الخط</span>
+            <button id="font-increase" aria-label="تكبير الخط">A+</button>
+          </div>
+
+          <div id="quran-verses" class="quran-verses"></div>
+
+          <div class="audio-player">
+            <h3>تلاوة القرآن الكريم</h3>
+            <select id="reciter-select" aria-label="اختيار القارئ">
+              <option value="ar.alafasy">مشاري العفاسي</option>
+              <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            </select>
+
+            <audio id="quran-audio" controls preload="none">
+              متصفحك لا يدعم تشغيل الصوت.
+            </audio>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- QIBLA PAGE -->
+      <section id="qibla-page" class="page">
+
+        <div class="page-heading">
+          <span>🧭</span>
+          <h2>اتجاه القبلة</h2>
+          <p>اتجه نحو الكعبة المشرفة</p>
+        </div>
+
+        <div class="qibla-location">
+          <span>📍</span>
+          <span id="qibla-location-name">لم يتم تحديد الموقع</span>
+          <button id="qibla-detect-location">تحديد موقعي</button>
+        </div>
+
+        <div class="compass-container">
+
+          <div class="compass" id="compass">
+
+            <div class="compass-directions">
+              <span class="north">N</span>
+              <span class="east">E</span>
+              <span class="south">S</span>
+              <span class="west">W</span>
+            </div>
+
+            <div class="compass-dial" id="compass-dial">
+              <div class="compass-needle"></div>
+              <div class="kaaba-marker">🕋</div>
+              <div class="compass-center"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="qibla-info-card">
+          <div>
+            <span>اتجاه القبلة</span>
+            <strong id="qibla-degree">--°</strong>
+          </div>
+          <div>
+            <span>المسافة إلى مكة</span>
+            <strong id="qibla-distance">-- كم</strong>
+          </div>
+        </div>
+
+        <button id="start-compass" class="primary-btn full-width">
+          تشغيل البوصلة
+        </button>
+
+        <p id="compass-status" class="status-message" role="status">
+          يرجى تحديد موقعك أولاً
+        </p>
+
+      </section>
+
+      <!-- ADHKAR PAGE -->
+      <section id="adhkar-page" class="page">
+
+        <div class="page-heading">
+          <span>🤲</span>
+          <h2>الأذكار والأدعية</h2>
+          <p>اذكر الله في كل وقت</p>
+        </div>
+
+        <div class="adhkar-categories">
+
+          <button class="adhkar-category active" data-adhkar="morning">
+            <span>🌅</span>
+            <strong>أذكار الصباح</strong>
+          </button>
+
+          <button class="adhkar-category" data-adhkar="evening">
+            <span>🌇</span>
+            <strong>أذكار المساء</strong>
+          </button>
+
+          <button class="adhkar-category" data-adhkar="afterPrayer">
+            <span>🕌</span>
+            <strong>بعد الصلاة</strong>
+          </button>
+
+          <button class="adhkar-category" data-adhkar="sleep">
+            <span>🌙</span>
+            <strong>أذكار النوم</strong>
+          </button>
+
+          <button class="adhkar-category" data-adhkar="wake">
+            <span>☀️</span>
+            <strong>أذكار الاستيقاظ</strong>
+          </button>
+
+          <button class="adhkar-category" data-adhkar="duas">
+            <span>💚</span>
+            <strong>أدعية متنوعة</strong>
+          </button>
+
+        </div>
+
+        <div class="adhkar-progress">
+          <span>تقدم الأذكار</span>
+          <strong id="adhkar-progress-text">0 / 0</strong>
+          <div class="progress-track">
+            <div id="adhkar-progress-bar"></div>
+          </div>
+        </div>
+
+        <div id="adhkar-list" class="adhkar-list">
+          <div class="loading-state">جاري تحميل الأذكار...</div>
+        </div>
+
+      </section>
+
+      <!-- TASBIH PAGE -->
+      <section id="tasbih-page" class="page">
+
+        <div class="page-heading">
+          <span>📿</span>
+          <h2>المسبحة الإلكترونية</h2>
+          <p>سبّح الله واذكره</p>
+        </div>
+
+        <div class="tasbih-card">
+
+          <div class="tasbih-selector">
+            <label for="tasbih-type">نوع التسبيح</label>
+            <select id="tasbih-type">
+              <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+              <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+              <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+              <option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+              <option value="أَسْتَغْفِرُ اللَّهَ">أَسْتَغْفِرُ اللَّهَ</option>
+              <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
+            </select>
+          </div>
+
+          <h2 id="tasbih-current">سُبْحَانَ اللَّهِ</h2>
+
+          <div class="tasbih-counter" id="tasbih-counter">
+            0
+          </div>
+
+          <p class="tasbih-target">
+            الهدف: <span id="tasbih-target-value">33</span>
+          </p>
+
+          <div class="tasbih-target-options">
+            <button data-target="33" class="active">33</button>
+            <button data-target="99">99</button>
+            <button data-target="100">100</button>
+            <button data-target="0">مفتوح</button>
+          </div>
+
+          <button id="tasbih-count" class="tasbih-button">
+            <span>سبّح</span>
+          </button>
+
+          <div class="tasbih-actions">
+            <button id="tasbih-reset" class="secondary-btn">إعادة التصفير</button>
+            <button id="tasbih-undo" class="secondary-btn">تراجع</button>
+          </div>
+
+          <div class="tasbih-statistics">
+            <span>مجموع التسبيحات اليوم</span>
+            <strong id="tasbih-total">0</strong>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- PRAYER TRACKER -->
+      <section id="tracker-page" class="page">
+
+        <div class="page-heading">
+          <span>✅</span>
+          <h2>متابعة الصلاة</h2>
+          <p>حافظ على صلواتك اليومية</p>
+        </div>
+
+        <div class="tracker-summary">
+          <span>إنجاز اليوم</span>
+          <h2 id="tracker-percentage">0%</h2>
+          <div class="progress-track">
+            <div id="tracker-progress"></div>
+          </div>
+          <p id="tracker-completed">0 من 5 صلوات</p>
+        </div>
+
+        <div class="tracker-list">
+
+          <label class="tracker-item">
+            <span>🌅 صلاة الفجر</span>
+            <input type="checkbox" data-tracker-prayer="Fajr">
+          </label>
+
+          <label class="tracker-item">
+            <span>☀️ صلاة الظهر</span>
+            <input type="checkbox" data-tracker-prayer="Dhuhr">
+          </label>
+
+          <label class="tracker-item">
+            <span>🌤️ صلاة العصر</span>
+            <input type="checkbox" data-tracker-prayer="Asr">
+          </label>
+
+          <label class="tracker-item">
+            <span>🌇 صلاة المغرب</span>
+            <input type="checkbox" data-tracker-prayer="Maghrib">
+          </label>
+
+          <label class="tracker-item">
+            <span>🌙 صلاة العشاء</span>
+            <input type="checkbox" data-tracker-prayer="Isha">
+          </label>
+
+        </div>
+
+        <div class="tracker-history">
+          <h3>إحصائيات الصلاة</h3>
+          <div id="tracker-history-content"></div>
+        </div>
+
+      </section>
+
+      <!-- CALENDAR PAGE -->
+      <section id="calendar-page" class="page">
+
+        <div class="page-heading">
+          <span>📅</span>
+          <h2>التقويم الإسلامي</h2>
+          <p>التاريخ الهجري والمناسبات الإسلامية</p>
+        </div>
+
+        <div class="calendar-card">
+
+          <div class="calendar-date">
+            <span>التاريخ الهجري اليوم</span>
+            <h2 id="calendar-hijri-date">--</h2>
+            <p id="calendar-gregorian-date">--</p>
+          </div>
+
+          <div class="calendar-month-controls">
+            <button id="calendar-prev">‹</button>
+            <h3 id="calendar-month-title">التقويم الهجري</h3>
+            <button id="calendar-next">›</button>
+          </div>
+
+          <div id="calendar-grid" class="calendar-grid"></div>
+
+        </div>
+
+        <div class="section-heading">
+          <h2>المناسبات الإسلامية</h2>
+        </div>
+
+        <div id="islamic-events" class="events-list"></div>
+
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section id="settings-page" class="page">
+
+        <div class="page-heading">
+          <span>⚙️</span>
+          <h2>الإعدادات</h2>
+          <p>خصص تجربتك في تطبيق نور</p>
+        </div>
+
+        <div class="settings-group">
+
+          <h3>المظهر</h3>
+
+          <div class="setting-item">
+            <div>
+              <strong>الوضع الليلي</strong>
+              <small>تغيير مظهر التطبيق</small
