@@ -1,0 +1,29 @@
+:root{--bg:#e8edf0;--ink:#10303a;--muted:#587079;--accent:#0f5c63;--brass:#c58f2c;--line:#c7d3d8}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1722;--ink:#e6eef2;--muted:#8ba2ad;--accent:#5fb7bd;--brass:#e0b04d;--line:#223444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:480px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3,#countdown,blockquote p[lang=ar]{font-family:Georgia,"Amiri",serif;font-weight:400}
+h1{font-size:1rem;margin:0;color:var(--muted)}
+#place{margin:0 0 28px;color:var(--muted);font-size:.9rem}
+.next{margin-bottom:28px}
+.next small{color:var(--muted)}
+.next h2{font-size:3rem;line-height:1.1;margin:2px 0}
+#countdown{font-size:1.8rem;color:var(--accent);font-variant-numeric:tabular-nums}
+ul{list-style:none;margin:0 0 32px;padding:0}
+li{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+li.on{color:var(--accent);font-weight:600}
+li.on span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:10px}
+h3{font-size:1.15rem;margin:0}
+.quran{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:12px}
+label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+button{font:inherit;padding:12px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);cursor:pointer}
+button.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+#enable{margin-top:28px;width:100%}
+#streak{margin:0}
+blockquote{margin:0;padding-inline-start:14px;border-inline-start:3px solid var(--brass)}
+blockquote p{margin:0 0 6px}
+blockquote p[lang=ar]{font-size:1.6rem;line-height:2;text-align:right}
+cite{color:var(--muted);font-size:.9rem}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
