@@ -1,9 +1,32 @@
+
 {
-  "name": "Salah and Quran Reminder",
-  "short_name": "Salah",
+  "id": "./",
+  "name": "نور - رفيقك الإسلامي",
+  "short_name": "نور",
+  "description": "رفيقك الإسلامي اليومي للقرآن الكريم والصلاة والأذكار والقبلة والمسبحة.",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0c1722",
-  "theme_color": "#0f5c63",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "orientation": "portrait",
+  "background_color": "#071b16",
+  "theme_color": "#075b43",
+  "categories": [
+    "lifestyle",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
