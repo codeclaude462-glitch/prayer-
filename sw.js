@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "noor-islamic-app-v1";
+const CACHE_NAME = "noor-islamic-app-v3";
 
 const APP_FILES = [
   "./",
